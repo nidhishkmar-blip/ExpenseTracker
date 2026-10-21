@@ -1,16 +1,22 @@
 public abstract class User {
-    private String userId;
-    private String name;
+    private final String userId;
+    private final String name;
 
     public User(String userId, String name) {
-        this.userId = userId;
-        this.name = name;
+        if (userId == null || userId.trim().isEmpty()) {
+            throw new IllegalArgumentException("User ID cannot be empty.");
+        }
+        if (name == null || name.trim().isEmpty()) {
+            throw new IllegalArgumentException("Name cannot be empty.");
+        }
+
+        this.userId = userId.trim();
+        this.name = name.trim();
     }
 
     public String getUserId() { return userId; }
     public String getName() { return name; }
 
-    // Polymorphic method to be overridden by subclasses
     public abstract double calculateMonthlyFee(double totalExpenses);
 
     public void displayUser() {
