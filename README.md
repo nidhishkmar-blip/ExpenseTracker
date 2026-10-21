@@ -1,58 +1,34 @@
-# Expense Management System (OOP in Java)
+# Spendwise — Personal Expense Tracker
 
-A console-based Java application demonstrating object-oriented programming, exception handling, and file handling.
+A polished, responsive expense-tracking website that runs directly on your computer. It uses plain HTML, CSS, and JavaScript—no backend server, database, API key, or package installation is required.
+
+## Run locally (Windows / VS Code)
+
+1. Open the **ExpenseTracker** folder in VS Code.
+2. Make sure these three files are in the project root: `index.html`, `styles.css`, and `app.js`.
+3. In VS Code Explorer, right-click `index.html` and choose **Open with Live Server** (if you already have the Live Server extension).
+   
+   **No extension?** Open File Explorer, navigate to the project folder, and double-click `index.html`. It will open in your default browser.
+
+That's it. The website runs locally. You do not need to run `npm install`, a Java server, or a database.
 
 ## Features
 
-- **Expense Tracking:** Record expenses with an ID, description, amount, and category.
-- **User Roles:** Register regular and premium users.
-- **Account Fees:** Calculate fees using polymorphic calculateMonthlyFee() implementations.
-- **Input Validation:** Reject empty values, non-positive amounts, invalid menu choices, and duplicate IDs.
-- **Exception Handling:** Recover from invalid numeric input and report validation or file errors without abruptly terminating the menu.
-- **File Handling:** Save and load expenses and users so data remains available after restarting the application.
-- **Console Interface:** Menu-driven application suitable for running in VS Code or a terminal.
+- **Overview dashboard:** current-month spending, income, net cash flow, monthly budget progress, a 14-day spending trend, category breakdown, and recent transactions.
+- **Transactions:** add, edit, and delete income or expenses; choose a category, date, and payment method; add notes; search and filter; sort by date or amount.
+- **Insights:** spending totals, daily average, largest expense, category shares, and a six-month expense comparison.
+- **Budgets:** set monthly limits for categories and see what remains or where spending has gone over a limit.
+- **Export:** download filtered transactions as CSV, or export a JSON backup containing transactions and budgets.
+- **Import:** restore a JSON backup on this browser.
+- **Responsive layout:** designed for desktop and mobile sizes.
+- **Privacy-first storage:** entries are saved in your browser's local storage on this computer.
 
-## OOP Concepts Demonstrated
+## Local data and backups
 
-- **Encapsulation:** Private fields and public accessors.
-- **Inheritance:** RegularUser and PremiumUser extend the abstract User class.
-- **Polymorphism:** Each user type calculates its monthly fee differently.
-- **Abstraction:** Categorizable defines category-related behavior.
+Your transactions are stored in this browser on this computer; they are not sent to a remote server by this app. Browser data can be cleared by browser settings, so use **Export a backup** periodically if the records matter to you. Importing a backup replaces the current dataset after a confirmation prompt.
 
-## File Storage
+To start with example transactions, open **Overview** and select **Try with sample data**. These are clearly illustrative records you can edit or delete. The app starts with no transactions so sample amounts are never mistaken for real spending.
 
-The application automatically creates a data folder in the working directory, containing:
+## Existing Java project
 
-- data/expenses.txt — saved expense records.
-- data/users.txt — saved user records.
-
-Text fields are Base64-encoded in the data files so tabs and special characters in names or descriptions do not break the record format. These files are local application data and are excluded from Git.
-
-If the data files are empty on the first run, a small set of sample expenses and users is created. New records are saved automatically, and the application saves again on exit.
-
-## Run in VS Code
-
-1. Open the project folder in VS Code.
-2. Make sure a JDK is installed.
-3. Open a terminal at the project root.
-4. Compile the Java files:
-
-   ```bash
-   javac src/*.java
-   ```
-
-5. Run the application:
-
-   ```bash
-   java -cp src Main
-   ```
-
-## Menu
-
-1. Display all expenses
-2. Display all users
-3. Add a new expense
-4. Show total spending
-5. Calculate a user's account fee
-6. Register a new user
-7. Save and exit
+The original object-oriented Java console project remains in the `src/` directory. The website is the root-level `index.html` entry point and does not depend on the Java files.
